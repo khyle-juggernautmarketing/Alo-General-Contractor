@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply overflow-x-hidden bg-black font-sans text-slate-200 antialiased;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  [id] {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  @keyframes form-step-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-form-step {
+    animation: form-step-in 0.3s ease-out forwards;
+  }
+
+  @keyframes form-success-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .animate-form-success {
+    animation: form-success-pop 0.5s ease-out forwards;
+  }
+
+  @keyframes check-stroke {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .animate-check-stroke {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: check-stroke 0.55s ease-out forwards 0.15s;
+  }
+
+  @keyframes pulse-ring-white {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+    }
+  }
+  .animate-pulse-ring-white {
+    animation: pulse-ring-white 2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-form-step,
+    .animate-form-success,
+    .animate-check-stroke,
+    .animate-pulse-ring-white {
+      animation: none;
+    }
+    .animate-check-stroke {
+      stroke-dashoffset: 0;
+    }
+  }
+}
